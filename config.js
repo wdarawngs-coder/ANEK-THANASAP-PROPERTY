@@ -1,0 +1,12 @@
+// แก้ข้อมูลร้านในไฟล์นี้
+const CONFIG = {
+  name: "ชื่อร้านของคุณ",
+  phone: "08X-XXX-XXXX",
+  line: "@your-line-id",
+  lineUrl: "",        // ลิงก์เพิ่มเพื่อน LINE (https://...)
+  email: "you@example.com",
+  hours: "ทุกวัน 9:00–18:00 น.",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRL13bGLwxSg7aG0qiM78i-usgIaREI-G1S-la-QFAL3qdM7vJ5nw9hciq3EMSV8Gf0nOH0i_vFNjG/pub?gid=0&single=true&output=csv",    // ลิงก์ CSV จาก Google Sheets (ดู README ข้อ 1)
+  adminUrl: "https://script.google.com/macros/s/AKfycbwvvqey2z982ZO77VjOcxC0SJHyHSOQsKFAla7qX3vaBDfUfyOLZ6h698thecYousx01w/exec",       // ลิงก์หน้าแอดมิน (ลงท้าย /exec)
+  formUrl: ""         // ลิงก์ Web app จาก Apps Script (ดู README ข้อ 2)
+};

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>บ้านและที่ดิน</title>
+<meta name="description" content="ขายบ้านและที่ดิน ดูราคา ขนาด ทำเล และเอกสารสิทธิ์">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Prompt:wght@500;600&display=swap">
+<style>
+/* layout: sticky nav, hash views, card grid; plot-survey motif */
+:root{--bg:#f6f8f5;--card:#fff;--fg:#17261f;--muted:#57685f;--line:#d5ded7;--brand:#14604a;--on-brand:#fff;--accent:#f2b01e;--sky:#d7e9ee;--grass:#9cc08b;--soil:#d9b98c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101713;--card:#18221d;--fg:#e7efea;--muted:#9db0a5;--line:#2c3a33;--brand:#63c4a1;--on-brand:#0c1a14;--accent:#f2b01e;--sky:#1f343b;--grass:#3f5f38;--soil:#6a5236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101713;--card:#18221d;--fg:#e7efea;--muted:#9db0a5;--line:#2c3a33;--brand:#63c4a1;--on-brand:#0c1a14;--accent:#f2b01e;--sky:#1f343b;--grass:#3f5f38;--soil:#6a5236;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 "IBM Plex Sans Thai",sans-serif}
+h1,h2,h3,.logo,.price{font-family:"Prompt",sans-serif;line-height:1.35;margin:0;text-wrap:balance}
+.wrap{max-width:1080px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:11}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:12}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:10px}
+.logo{font-size:1.2rem;color:var(--brand);margin-right:auto}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{white-space:nowrap;padding:6px 10px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav a[aria-current]{background:var(--brand);color:var(--on-brand)}
+main.wrap{padding-block:24px 40px}
+.demo{font-size:.85rem;color:var(--muted);border:1px dashed var(--line);padding:6px 12px;border-radius:6px;margin-bottom:20px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center;margin-bottom:36px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+.hero svg,.hero img{width:100%;border-radius:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:500 1rem "IBM Plex Sans Thai",sans-serif;background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:8px;padding:9px 18px;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--brand)}
+h2{font-size:1.5rem;margin-bottom:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+select,input,textarea{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card svg,.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:1.05rem}
+.meta{color:var(--muted);font-size:.9rem}
+.price{font-size:1.3rem;color:var(--brand);margin-top:auto}
+.tag{align-self:flex-start;background:var(--accent);color:#2b1d00;font-size:.78rem;border-radius:4px;padding:0 8px}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;width:min(560px,92vw);padding:0}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog svg,dialog img{display:block;width:100%}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+form{display:grid;gap:10px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{padding-block:18px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo" id="logo"></div>
+<nav><a href="#home">หน้าหลัก</a><a href="#houses">บ้านทั้งหมด</a><a href="#land">ที่ดินทั้งหมด</a><a href="#featured">บ้านและที่ดินแนะนำ</a><a href="#contact">ติดต่อเรา</a><a id="adm" target="_blank" rel="noopener" hidden>+ เพิ่มประกาศ</a></nav></div></header>
+<main class="wrap"><div class="demo" id="demo" hidden>ข้อมูลตัวอย่าง: ยังไม่ได้เชื่อม Google Sheets</div><div id="view"></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script>
+<script>
+/* ข้อมูลร้านอยู่ใน config.js ประกาศอยู่ใน Google Sheets */
+const SAMPLES=[
+{id:"H01",type:"house",title:"บ้านเดี่ยว 2 ชั้น ใกล้ตลาด",province:"เชียงใหม่",district:"สันทราย",price:3450000,size:"62 ตร.วา",rooms:"3 นอน 2 น้ำ 2 จอดรถ",deed:"โฉนด (น.ส.4)",featured:true,img:""},
+{id:"H02",type:"house",title:"บ้านชั้นเดียวพร้อมสวน",province:"ขอนแก่น",district:"เมือง",price:2190000,size:"80 ตร.วา",rooms:"2 นอน 1 น้ำ 1 จอดรถ",deed:"โฉนด (น.ส.4)",img:""},
+{id:"H03",type:"house",title:"ทาวน์โฮมรีโนเวทใหม่",province:"นนทบุรี",district:"บางใหญ่",price:1890000,size:"21 ตร.วา",rooms:"3 นอน 2 น้ำ 1 จอดรถ",deed:"โฉนด (น.ส.4)",featured:true,img:""},
+{id:"L01",type:"land",title:"ที่ดินติดถนนลาดยาง",province:"เชียงใหม่",district:"แม่ริม",price:2800000,size:"1 ไร่ 2 งาน",rooms:"หน้ากว้าง 30 ม. น้ำไฟเข้าถึง",deed:"โฉนด (น.ส.4)",featured:true,img:""},
+{id:"L02",type:"land",title:"ที่ดินสวน เหมาะทำเกษตร",province:"ขอนแก่น",district:"น้ำพอง",price:1500000,size:"5 ไร่",rooms:"มีบ่อน้ำ ทางเข้าลูกรัง",deed:"น.ส.3 ก",img:""},
+{id:"L03",type:"land",title:"ที่ดินแปลงเล็ก สร้างบ้านได้",province:"นนทบุรี",district:"ไทรน้อย",price:950000,size:"50 ตร.วา",rooms:"ถมแล้ว ในซอยคอนกรีต",deed:"โฉนด (น.ส.4)",img:""}];
+let ITEMS=[],loadState="loading";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseCSV(t){const rows=[[]];let v="",q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+  else if(c==='"')q=true;else if(c===","){rows.at(-1).push(v);v=""}
+  else if(c==="\n"){rows.at(-1).push(v);v="";rows.push([])}else if(c!=="\r")v+=c}
+ rows.at(-1).push(v);return rows}
+function toItems(t){const [h,...rows]=parseCSV(t.replace(/^\uFEFF/,""));
+ if(!h.includes("รหัส")||!h.includes("ราคา"))throw new Error("หัวตารางไม่ถูกต้อง");
+ return rows.map(r=>{const o=Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||"").trim()]));
+  return {id:o["รหัส"],type:o["ประเภท"]==="ที่ดิน"?"land":"house",title:o["ชื่อประกาศ"],province:o["จังหวัด"],district:o["อำเภอ"],
+   price:Number(o["ราคา"].replace(/[^\d.]/g,"")),size:o["ขนาด"],rooms:o["รายละเอียด"],deed:o["เอกสารสิทธิ์"],
+   featured:o["แนะนำ"]==="ใช่",imgs:(o["รูป"]||"").split("|").map(x=>x.trim()).filter(Boolean),status:o["สถานะ"],map:o["แผนที่"]}
+ }).filter(i=>i.id&&i.title&&i.status!=="ซ่อน")}
+// ดึงผ่าน <script> เพื่อให้ใช้ได้แม้เปิดไฟล์จากในเครื่อง (ชีตต้องแชร์แบบ "ทุกคนที่มีลิงก์ดูได้")
+const SHEET_ID=CONFIG.sheetId||"1m9rYyu9SpCEUilVUUUEmIBaqrbmcrTs7s6MeoXZDRGI";
+function viaScript(){return new Promise((ok,fail)=>{
+ const el=document.createElement("script"),timer=setTimeout(()=>fail(new Error("timeout")),15000);
+ window.onSheet=res=>{clearTimeout(timer);
+  if(res.status==="error")return fail(new Error("sheet error"));
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',t=res.table;
+  const rows=[t.cols.map(c=>q(c.label)),...t.rows.map(r=>r.c.map(c=>q(c?.v)))];
+  try{ok(toItems(rows.map(r=>r.join(",")).join("\n")))}catch(e){fail(e)}};
+ el.onerror=()=>{clearTimeout(timer);fail(new Error("load error"))};
+ el.src=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(SHEET_ID)}/gviz/tq?headers=1&gid=0&tqx=out:json;responseHandler:onSheet&t=${Date.now()}`;
+ document.head.appendChild(el)})}
+async function load(){
+ if(!CONFIG.sheetCsvUrl){ITEMS=SAMPLES;loadState="ok";$("#demo").hidden=false}
+ else try{const r=await fetch(CONFIG.sheetCsvUrl,{cache:"no-store"});if(!r.ok)throw new Error(r.status);ITEMS=toItems(await r.text());loadState="ok"}
+ catch(e){console.error(e);try{ITEMS=await viaScript();loadState="ok"}catch(e2){console.error(e2);loadState="error"}}
+ show()}
+
+const $=s=>document.querySelector(s);
+const baht=n=>n>0?"฿"+n.toLocaleString("th-TH"):"สอบถามราคา";
+const kind=t=>t==="house"?"บ้าน":"ที่ดิน";
+function art(it){
+ const src=it.imgs?.[0];if(src)return `<img src="${esc(src)}" alt="${esc(it.title)}" loading="lazy">`;
+ const thing=it.type==="house"
+  ?`<path d="M100 92l60-42 60 42z" fill="var(--brand)"/><rect x="112" y="92" width="96" height="52" fill="var(--card)"/><rect x="150" y="110" width="20" height="34" fill="var(--soil)"/><rect x="122" y="104" width="18" height="16" fill="var(--accent)"/><rect x="180" y="104" width="18" height="16" fill="var(--accent)"/>`
+  :`<path d="M70 160l35-50h125l25 50z" fill="var(--soil)" stroke="var(--fg)" stroke-width="2" stroke-dasharray="6 4"/><g fill="var(--accent)"><circle cx="70" cy="160" r="5"/><circle cx="105" cy="110" r="5"/><circle cx="230" cy="110" r="5"/><circle cx="255" cy="160" r="5"/></g>`;
+ return `<svg viewBox="0 0 320 180" role="img" aria-label="ภาพประกอบ${kind(it.type)}"><rect width="320" height="180" fill="var(--sky)"/><circle cx="270" cy="36" r="17" fill="var(--accent)"/><path d="M0 110q90-30 170-4t150-6v80H0z" fill="var(--grass)"/>${thing}</svg>`;
+}
+const card=it=>`<article class="card">${art(it)}<div class="body">${it.status?`<span class="tag">${esc(it.status)}</span>`:it.featured?'<span class="tag">แนะนำ</span>':''}<h3>${esc(it.title)}</h3><div class="meta">อ.${esc(it.district)} จ.${esc(it.province)}<br>${esc(it.size)} · ${esc(it.rooms)}</div><div class="price">${baht(it.price)}</div><button class="btn alt" data-id="${esc(it.id)}">ดูรายละเอียด</button></div></article>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join("")}</div>`:`<p>ไม่พบรายการตามที่เลือก ลองเปลี่ยนจังหวัดหรือช่วงราคา</p>`;
+function listing(title,type){
+ const prov=[...new Set(ITEMS.filter(i=>i.type===type).map(i=>i.province))];
+ $("#view").innerHTML=`<h2>${title}</h2><div class="filters"><select id="fp" aria-label="จังหวัด"><option value="">ทุกจังหวัด</option>${prov.map(p=>`<option>${esc(p)}</option>`).join("")}</select><select id="fm" aria-label="ราคาสูงสุด"><option value="">ทุกราคา</option><option value="1000000">ไม่เกิน 1 ล้าน</option><option value="2000000">ไม่เกิน 2 ล้าน</option><option value="3000000">ไม่เกิน 3 ล้าน</option><option value="5000000">ไม่เกิน 5 ล้าน</option></select></div><div id="res"></div>`;
+ const run=()=>{const p=$("#fp").value,m=+$("#fm").value;$("#res").innerHTML=grid(ITEMS.filter(i=>i.type===type&&(!p||i.province===p)&&(!m||i.price<=m)))};
+ $("#fp").onchange=$("#fm").onchange=run;run();
+}
+function contact(ref=""){
+ const line=CONFIG.lineUrl?`<a href="${esc(CONFIG.lineUrl)}" target="_blank" rel="noopener">${esc(CONFIG.line)}</a>`:esc(CONFIG.line);
+ $("#view").innerHTML=`<h2>ติดต่อเรา</h2><div class="contact"><div><p>โทร: <a href="tel:${esc(CONFIG.phone.replace(/[^\d+]/g,""))}">${esc(CONFIG.phone)}</a><br>LINE: ${line}<br>อีเมล: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a><br>เวลาทำการ: ${esc(CONFIG.hours)}</p></div>
+ <form id="f"><input name="name" placeholder="ชื่อของคุณ" aria-label="ชื่อ" maxlength="100" required><input name="phone" type="tel" placeholder="เบอร์โทร" aria-label="เบอร์โทร" maxlength="30" required><textarea name="message" rows="4" maxlength="1000" aria-label="ข้อความ" placeholder="ข้อความ">${ref?`สนใจประกาศรหัส ${esc(ref)} ต้องการนัดชม`:""}</textarea><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><label><input type="checkbox" required> ยินยอมให้เก็บชื่อและเบอร์โทรเพื่อติดต่อกลับ</label><button class="btn">ส่งข้อความ</button><output id="out"></output></form></div>`;
+ $("#f").onsubmit=async e=>{e.preventDefault();const f=e.target,btn=f.querySelector("button"),out=$("#out");
+  if(!CONFIG.formUrl){out.textContent="ยังไม่ได้ตั้งค่าแบบฟอร์ม กรุณาโทรหรือติดต่อทาง LINE";return}
+  btn.disabled=true;out.textContent="กำลังส่ง...";
+  try{const r=await fetch(CONFIG.formUrl,{method:"POST",body:new URLSearchParams(new FormData(f))});
+   if(!(await r.json()).ok)throw new Error("not ok");f.reset();out.textContent="ส่งแล้ว เราจะติดต่อกลับโดยเร็ว"}
+  catch(err){out.textContent=`ส่งไม่สำเร็จ กรุณาโทร ${CONFIG.phone}`}
+  btn.disabled=false}
+}
+let ref="";
+function show(){
+ const r=location.hash.slice(1)||"home";
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+r?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(r!=="contact"&&loadState!=="ok"){$("#view").innerHTML=loadState==="loading"?"<p>กำลังโหลดประกาศ...</p>":"<p>โหลดประกาศไม่สำเร็จ กรุณารีเฟรช หรือติดต่อเราโดยตรง</p>";return}
+ if(r==="houses")listing("บ้านทั้งหมด","house");
+ else if(r==="land")listing("ที่ดินทั้งหมด","land");
+ else if(r==="featured")$("#view").innerHTML=`<h2>บ้านและที่ดินแนะนำ</h2>`+grid(ITEMS.filter(i=>i.featured));
+ else if(r==="contact"){contact(ref);ref=""}
+ else $("#view").innerHTML=`<section class="hero"><div><h1>หาบ้านที่ใช่ หรือที่ดินที่พร้อมสร้าง</h1><p>ดูราคา ขนาดเป็นไร่ งาน ตารางวา และประเภทเอกสารสิทธิ์ได้ในทุกประกาศ</p><div class="btns"><a class="btn" href="#houses">ดูบ้านทั้งหมด</a><a class="btn alt" href="#land">ดูที่ดินทั้งหมด</a></div></div>${ITEMS[0]?art(ITEMS[0]):""}</section><h2>บ้านและที่ดินแนะนำ</h2>`+grid(ITEMS.filter(i=>i.featured));
+ scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-id]"),d=$("#dlg");
+ if(b){const it=ITEMS.find(i=>i.id===b.dataset.id);
+  d.innerHTML=`${art(it)}${(it.imgs||[]).slice(1).map(u=>`<img src="${esc(u)}" alt="${esc(it.title)}" loading="lazy">`).join("")}<div class="body"><h3>${esc(it.title)}</h3><div class="meta">รหัส ${esc(it.id)} · อ.${esc(it.district)} จ.${esc(it.province)}</div><div>ขนาด: ${esc(it.size)}<br>รายละเอียด: ${esc(it.rooms)}<br>เอกสารสิทธิ์: ${esc(it.deed)}</div>${/^https:\/\//.test(it.map||"")?`<a href="${esc(it.map)}" target="_blank" rel="noopener">ดูแผนที่</a>`:""}<div class="price">${baht(it.price)}</div><div class="btns"><button class="btn" id="ask">สนใจรายการนี้</button><button class="btn alt" id="close">ปิด</button></div></div>`;
+  d.showModal();
+  $("#close").onclick=()=>d.close();
+  $("#ask").onclick=()=>{d.close();ref=it.id;location.hash==="#contact"?show():location.hash="contact"};
+ }
+});
+$("#logo").textContent=document.title=CONFIG.name;$("#foot").textContent=`${CONFIG.name} · โทร ${CONFIG.phone}`;
+if(/^https:\/\/script\.google\.com\//.test(CONFIG.adminUrl||"")){$("#adm").href=CONFIG.adminUrl;$("#adm").hidden=false}
+addEventListener("hashchange",show);show();load();
+</script>
+</body>
+</html>
