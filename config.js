@@ -7,6 +7,6 @@ const CONFIG = {
   email: "you@example.com",
   hours: "ทุกวัน 9:00–18:00 น.",
   sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRL13bGLwxSg7aG0qiM78i-usgIaREI-G1S-la-QFAL3qdM7vJ5nw9hciq3EMSV8Gf0nOH0i_vFNjG/pub?gid=0&single=true&output=csv",    // ลิงก์ CSV จาก Google Sheets (ดู README ข้อ 1)
-  adminUrl: "AKfycbxbvWzvLaqAIQQ8DDfUa43xrdHBdgkwsykwXPluP3jHT6eKoDlTKfAqTduP4Kt0mWfikw",       // ลิงก์หน้าแอดมิน (ลงท้าย /exec)
+  adminUrl: "https://script.google.com/macros/s/AKfycbxbvWzvLaqAIQQ8DDfUa43xrdHBdgkwsykwXPluP3jHT6eKoDlTKfAqTduP4Kt0mWfikw/exec",       // ลิงก์หน้าแอดมิน (ลงท้าย /exec)
   formUrl: ""         // ลิงก์ Web app จาก Apps Script (ดู README ข้อ 2)
 };
