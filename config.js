@@ -1,6 +1,6 @@
 // แก้ข้อมูลร้านในไฟล์นี้
 const CONFIG = {
-  name: "ANANSAP PROPERTY (อนันต์ทรัพย์)",
+  name: "เอนกธนทรัพย์ ANEK THANASAP PROPERTY",
   phone: "063-217-5116",
   line: "anek4176",
   lineUrl: "",        // ลิงก์เพิ่มเพื่อน LINE (https://...)
